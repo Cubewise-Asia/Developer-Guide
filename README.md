@@ -101,8 +101,6 @@ See [Development Flow](Git/Development%20Flow.md) for the complete lifecycle.
 
 The following Cubewise Asia repositories informed this guide:
 
-- [cubewise_distro](https://github.com/Cubewise-Asia/cubewise_distro): a <code>dev</code>-based workflow, Python 3.12 and Node 22 targets, YAPF/isort/pre-commit checks, TypeScript checks, unit tests, secret detection, and versioned release branches.
-- [olap_extend](https://github.com/Cubewise-Asia/olap_extend): a <code>dev</code>-based workflow, frontend builds, isolated Python test suites, and dedicated security regression coverage for authentication, authorization, sessions, OAuth, supply-chain inputs, sandboxing, and secret scanning.
 - [fastapi_template](https://github.com/Cubewise-Asia/fastapi_template): the baseline Python service layout, editable development installation, <code>pyproject.toml</code> configuration, YAPF/isort/pre-commit, external configuration, and packaging conventions.
 
 These repositories are implementation references, not evidence that every historical implementation satisfies every control in this guide. Repository-specific commands and architecture remain authoritative for that repository.

@@ -1,34 +1,80 @@
-# Semantic Commit Messages
+# Commit Messages
 
-See how a minor change to your commit message style can make you a better programmer.
+## Format
 
-Format: `<type>(<scope>): <subject>`
+Cubewise Asia repositories use Conventional Commit types with the linked issue identifier in the scope:
 
-`<scope>` is optional
+~~~text
+<type>(#<issue-id>): <imperative summary>
+~~~
 
-## Example
+Examples:
 
-```
-feat: add hat wobble
-^--^  ^------------^
-|     |
-|     +-> Summary in present tense.
-|
-+-------> Type: chore, docs, feat, fix, refactor, style, or test.
-```
+~~~text
+feat(#484): add RunDoc failure alerts
+fix(#870): preserve view alias labels
+test(#973): cover sandbox process limits
+docs(#102): document secure release evidence
+~~~
 
-More Examples:
+When a commit intentionally addresses multiple linked issues, list each identifier only if the repository's established history permits it:
 
-- `feat`: (new feature for the user, not a new feature for build script)
-- `fix`: (bug fix for the user, not a fix to a build script)
-- `docs`: (changes to the documentation)
-- `style`: (formatting, missing semi colons, etc; no production code change)
-- `refactor`: (refactoring production code, eg. renaming a variable)
-- `test`: (adding missing tests, refactoring tests; no production code change)
-- `chore`: (updating grunt tasks etc; no production code change)
+~~~text
+fix(#574, #594): preserve named-range number formats
+~~~
+
+## Allowed types
+
+| Type | Use |
+|---|---|
+| <code>feat</code> | New user-visible capability. |
+| <code>fix</code> | Defect or security correction. |
+| <code>docs</code> | Documentation only. |
+| <code>test</code> | Test-only change. |
+| <code>refactor</code> | Internal restructuring with no intended behavior change. |
+| <code>perf</code> | Measured performance improvement. |
+| <code>build</code> | Build system or packaging. |
+| <code>ci</code> | CI configuration. |
+| <code>chore</code> | Maintenance not covered above. |
+| <code>revert</code> | Reversal of an earlier commit. |
+
+Do not use <code>style</code> for a change that also alters behavior. Security fixes use the type that describes the change and are identified through the private issue/advisory process, not by exposing sensitive detail in a public commit message.
+
+## Subject rules
+
+The subject MUST:
+
+- use imperative mood: <code>add</code>, <code>fix</code>, <code>remove</code>;
+- describe the outcome, not the editing activity;
+- be concise and specific;
+- omit a trailing period;
+- avoid sensitive customer names, credentials, vulnerability details, and incident data.
+
+Avoid subjects such as <code>update code</code>, <code>fix issue</code>, <code>changes</code>, or <code>address comments</code> when a more precise outcome can be stated.
+
+## Commit body
+
+Add a body when the reason, risk, compatibility impact, or migration is not obvious from the diff. Explain:
+
+- why the change is necessary;
+- important design or security decisions;
+- behavior before and after;
+- migration, deployment, or rollback constraints;
+- known limitations and follow-up work.
+
+Use issue links and pull requests for detailed evidence rather than copying sensitive logs or data into the commit.
+
+## Atomicity and history
+
+- Each commit MUST be buildable or clearly marked as an intermediate commit on a private feature branch that will be squashed.
+- Keep unrelated changes in separate commits and pull requests.
+- Do not commit formatter output across unrelated files.
+- Do not amend, reorder, or remove commits already used by another contributor without coordination.
+- Never use history rewriting as the only response to a leaked secret. Revoke or rotate the secret first and follow the incident process.
+
+Breaking changes MUST use the repository's approved Conventional Commits notation and include migration and rollback guidance in the pull request and release notes.
 
 References:
 
-- https://www.conventionalcommits.org/
-- https://seesparkbox.com/foundry/semantic_commit_messages
-- http://karma-runner.github.io/1.0/dev/git-commit-msg.html
+- [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/)
+- [Branch Management](Branch%20Management.md)
